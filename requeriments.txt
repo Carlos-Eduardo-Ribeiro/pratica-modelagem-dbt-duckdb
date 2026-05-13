@@ -1,5 +1,6 @@
-dlt==1.26.0
-dbt-core==1.11.9
-dbt-duckdb==1.10.1
-duckdb==1.5.2
-pandas==3.0.3
+dlt
+dbt-core
+dbt-duckdb
+duckdb
+pandas
+matplotlib

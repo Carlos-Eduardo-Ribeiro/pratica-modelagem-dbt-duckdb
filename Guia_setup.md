@@ -1,44 +1,142 @@
-# Exercício Prático: Modern Data Stack (dlt, dbt e DuckDB)
+## 1. Criar o Ambiente
 
-Este projeto simula um fluxo ponta a ponta de extração, carga e transformação de dados educacionais, ingerindo arquivos transacionais com o `dlt` para o `DuckDB` e orquestrando as regras de negócio e versionamento utilizando `dbt`.
-
----
-
-## 1. Guia de Configuração do Ambiente Virtual
-
-Isole as dependências do projeto utilizando um ambiente virtual.
-
-### 1.1 Criar o Ambiente
-No terminal, na raiz do projeto, execute:
 ```bash
 python -m venv .venv
 ```
 
-### 1.2 Ativar o Ambiente
-A forma de ativação depende do sistema operacional e terminal:
+---
 
-Windows (PowerShell): .\.venv\Scripts\activate (Se der erro de permissão: Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process e tente novamente)
+## 2. Ativar o Ambiente
 
-Windows (CMD): .venv\Scripts\activate.bat
+### Windows (PowerShell)
 
-Linux/macOS: source .venv/bin/activate
-Markdown
-
-
-### 1.3 Atualizar pip e Instalar Dependências
+```powershell
+.\.venv\Scripts\activate
 ```
+
+Se der erro de permissão:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+```
+
+### Windows (CMD)
+
+```cmd
+.venv\Scripts\activate.bat
+```
+
+### Linux/macOS
+
+```bash
+source .venv/bin/activate
+```
+
+---
+
+## 3. Instalar Dependências
+
+```bash
 python -m pip install --upgrade pip
 pip install -r requeriments.txt
 ```
 
-### Execltar pipiline 1
+---
 
-### Baixa, configurar e conectar ao duckdb gerado com DBVEAVER
+# Executar Pipeline dlt
 
-### Talvez inicializar dbt init
+```bash
+python pipeline.py
+```
 
-### configar porfile.yml: vá na sua pasta raiz e execulte o comando "cd .dbt" e abra no vscode com "code ." após isso configure a seu banco de dados a vontade.
+---
 
-## Entre na pasta do dbt e execlte o comando "dbt debug" e verifique se o projeto atende a todos os requisitos para rodar.
+# Abrir o Banco no DBeaver
+
+Após executar o pipeline:
+
+- Abra o DBeaver;
+- Crie uma conexão DuckDB;
+- Selecione o arquivo `.duckdb` gerado na pasta `database`.
+
+---
+
+# Inicializar o dbt
+
+Entre na pasta do projeto:
+
+```bash
+cd pratica_dbt
+```
+
+Execute:
+
+```bash
+dbt init
+```
+
+---
+
+# Configurar profiles.yml
 
 
+```bash
+Copie o arquivo `profiles.yml.example`
+para `C:\Users\SEU_USUARIO\.dbt\profiles.yml`
+e ajuste conforme necessário.
+```
+
+Ou cópie o exemplo:
+
+```yaml
+pratica_dbt:
+  outputs:
+    dev:
+      type: duckdb
+      path: database/project_data.duckdb
+      threads: 1
+
+  target: dev
+```
+
+---
+
+# Validar Configuração
+
+```bash
+dbt debug
+```
+
+Se tudo estiver correto:
+
+```bash
+[OK found and valid]
+```
+
+---
+
+# Executar os Models
+
+Executar staging:
+
+```bash
+dbt run -s staging
+```
+
+Executar intermediate:
+
+```bash
+dbt run -s intermediate
+```
+
+Executar serving:
+
+```bash
+dbt run -s serving
+```
+
+Executar tudo:
+
+```bash
+dbt run
+```
