@@ -32,5 +32,17 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   pratica_dbt:
     # Config indicated by + and applies to all files under models/example/
-    example:
-      +materialized: view
+    staging:
+      schema: staging
+      materialized: table
+      tags: ['staging']
+
+    intermediate:
+      schema: intermediate
+      materialized: table
+      tags: ['intermediate']
+
+    serving:
+      schema: serving
+      materialized: table
+      tags: ['serving']
