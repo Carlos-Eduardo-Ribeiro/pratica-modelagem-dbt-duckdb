@@ -28,6 +28,17 @@ Markdown
 ### 1.3 Atualizar pip e Instalar Dependências
 ```
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requeriments.txt
 ```
+
+### Execltar pipiline 1
+
+### Baixa, configurar e conectar ao duckdb gerado com DBVEAVER
+
+### Talvez inicializar dbt init
+
+### configar porfile.yml: vá na sua pasta raiz e execulte o comando "cd .dbt" e abra no vscode com "code ." após isso configure a seu banco de dados a vontade.
+
+## Entre na pasta do dbt e execlte o comando "dbt debug" e verifique se o projeto atende a todos os requisitos para rodar.
+
 

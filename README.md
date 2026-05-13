@@ -1,1 +1,1 @@
-# Prática Modelagem + DBT
+# Prática Modelagem DBT + DUCKDB
