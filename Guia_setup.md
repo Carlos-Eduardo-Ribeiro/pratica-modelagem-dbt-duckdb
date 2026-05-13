@@ -140,3 +140,34 @@ Executar tudo:
 ```bash
 dbt run
 ```
+
+# Rode as análises no notebook:
+
+```bash
+jupyter notebook exibir_resultados.ipynb
+```
+
+Ou (opcional)
+
+```bash
+jupyter lab exibir_resultados.ipynb
+```
+
+# Após analisar os resultados no notebook, gere e visualize a documentação do dbt
+
+Gere:
+```bash
+dbt docs generate
+```
+
+Visualize a documentação no navegador:
+
+```bash
+dbt docs serve
+```
+
+Acesse:
+
+```bash
+http://localhost:8080/#!/overview
+```
