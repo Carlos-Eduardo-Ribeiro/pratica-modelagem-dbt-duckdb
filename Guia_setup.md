@@ -69,14 +69,6 @@ Entre na pasta do projeto:
 cd pratica_dbt
 ```
 
-Execute:
-
-```bash
-dbt init
-```
-
----
-
 # Configurar profiles.yml
 
 
